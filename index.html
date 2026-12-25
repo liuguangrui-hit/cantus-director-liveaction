@@ -3,40 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cantus Director · V4 写实真人电影版 45s 逐帧重制影院</title>
+  <title>Cantus Director · V5 8×45s 写实真人电影版全量逐帧重制影院</title>
   <style>
     :root {
-      --bg: #08090d; --surface: #11131b; --surface-2: #171a26;
-      --border: rgba(255,255,255,0.09); --text: #f3f5fa; --muted: #98a1b5;
-      --accent: #f43f5e; --accent-2: #f59e0b; --emerald: #10b981;
+      --bg: #07080c; --surface: #11131b; --surface-2: #171a26;
+      --border: rgba(255,255,255,0.09); --border-strong: rgba(255,255,255,0.18);
+      --text: #f3f5fa; --muted: #98a1b5;
+      --accent: #f43f5e; --accent-2: #f59e0b; --emerald: #10b981; --cyan: #38bdf8;
       --radius: 16px;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif;
-      background: radial-gradient(circle at 18% 0%, rgba(244,63,94,0.14), transparent 36%),
-                  radial-gradient(circle at 84% 10%, rgba(245,158,11,0.12), transparent 40%), var(--bg);
+      background:
+        radial-gradient(circle at 16% 0%, rgba(244,63,94,0.15), transparent 36%),
+        radial-gradient(circle at 84% 8%, rgba(245,158,11,0.13), transparent 40%),
+        radial-gradient(circle at 50% 45%, rgba(16,185,129,0.06), transparent 45%),
+        var(--bg);
       color: var(--text); line-height: 1.6;
     }
     a { color: inherit; text-decoration: none; }
     .topbar {
       position: sticky; top: 0; z-index: 40; backdrop-filter: blur(16px);
-      background: rgba(8,9,13,0.84); border-bottom: 1px solid var(--border);
+      background: rgba(7,8,12,0.88); border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1280px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1280px; margin: 0 auto; padding: 13px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .brand { font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 12px var(--accent); }
-    .chip { font-size: 11px; padding: 3px 10px; border-radius: 999px; background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.45); color: #fda4af; }
+    .chip { font-size: 11px; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45); color: #6ee7b7; font-weight: 700; }
+    .chip.rose { background: rgba(244,63,94,0.16); border-color: rgba(244,63,94,0.45); color: #fda4af; }
     .nav { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav a { font-size: 13px; color: var(--muted); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); }
+    .nav a { font-size: 13px; color: var(--muted); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); transition: all .18s; }
     .nav a:hover { color: #fff; border-color: rgba(255,255,255,0.28); }
     .nav a.hot { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; font-weight: 600; }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 80px; }
-    h1 { font-size: clamp(26px, 4vw, 40px); margin: 8px 0 10px; line-height: 1.2; }
-    .sub { color: var(--muted); max-width: 900px; font-size: 15px; margin: 0 0 24px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 84px; }
+    h1 { font-size: clamp(26px, 4vw, 42px); margin: 6px 0 10px; line-height: 1.18; }
+    .sub { color: var(--muted); max-width: 960px; font-size: 15px; margin: 0 0 22px; }
+    .sub strong { color: #eef2fc; }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 24px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    }
+    .stat .k { font-size: 12px; color: var(--muted); }
+    .stat .v { font-size: 22px; font-weight: 800; margin-top: 2px; background: linear-gradient(135deg, #fff, #cbd5e1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat .v.ok { background: linear-gradient(135deg, #34d399, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .theater {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
@@ -46,24 +62,49 @@
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
       cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,0.03);
-      color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      color: var(--muted); padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; transition: all .16s;
     }
+    .tab-btn:hover { color: #fff; border-color: var(--border-strong); }
     .tab-btn.active { color: #fff; background: linear-gradient(135deg, var(--accent), #e11d48); border-color: transparent; }
     .mode-btn.active { background: linear-gradient(135deg, var(--accent-2), #d97706); }
-    .dl-btn { font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); }
+    .dl-btn { font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); font-weight: 600; }
+    .dl-btn:hover { background: rgba(255,255,255,0.12); }
     .stage { background: #000; display: flex; justify-content: center; }
-    .stage video { width: 100%; max-height: 76vh; display: block; background: #000; }
-    .foot { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+    .stage video { width: 100%; max-height: 78vh; display: block; background: #000; }
+    .foot { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
     .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #dbe2f0; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-top: 24px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .card img { width: 100%; display: block; cursor: zoom-in; }
-    .card-body { padding: 14px 16px; }
-    .card-title { margin: 0 0 6px; font-size: 16px; }
-    .card-desc { margin: 0; font-size: 13px; color: var(--muted); }
-    .queue { margin-top: 28px; padding: 18px 20px; border-radius: var(--radius); background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.28); font-size: 14px; }
-    .queue strong { color: #fcd34d; }
+    .pill { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #dbe2f0; }
+    .pill.pass { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.45); color: #6ee7b7; font-weight: 700; }
+    h2 { font-size: 22px; margin: 44px 0 8px; }
+    .sec-sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 880px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: #cbd5e1; font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+    .badge-ok { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45); color: #6ee7b7; }
+    .play-link { cursor: pointer; color: var(--cyan); font-weight: 600; background: none; border: none; padding: 0; font-size: 13px; }
+    .play-link:hover { text-decoration: underline; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform .18s, border-color .18s; }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; cursor: zoom-in; }
+    .card-body { padding: 12px 14px; }
+    .card-title { margin: 0 0 4px; font-size: 15px; }
+    .card-desc { margin: 0; font-size: 12.5px; color: var(--muted); }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 90; background: rgba(4,6,10,0.92);
+      display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); }
+    .lightbox-cap { color: #dbe2f0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 820px; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 24px; font-size: 30px; color: #fff; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; width: 42px; height: 42px; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -71,30 +112,49 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="dot"></span>
-        Cantus Director · V4 写实真人电影版展厅
-        <span class="chip">ARRI 35mm · @madmadhere 同款上真人下动漫</span>
+        Cantus Director · V5 全量 8×45s 写实真人电影版展厅
+        <span class="chip">8 / 8 独立 Verifier [approved]</span>
+        <span class="chip rose">Omni 1.2 Flash 720p · @madmadhere 同款对照</span>
       </div>
       <nav class="nav">
-        <a class="hot" href="https://liuguangrui.top/cantus-director-anime/">返回全部 8 部动漫 + 真人总展厅</a>
+        <a href="#scorecard">8 部定量审计表</a>
+        <a href="#castbibles">8 套真人定妆表</a>
+        <a class="hot" href="https://liuguangrui.top/cantus-director-anime/">返回 8 部动漫 + 真人总展厅</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <h1>V4 写实真人电影版 45s 逐帧重制影院</h1>
+    <h1>V5 全量 8×45s 写实真人电影版逐帧重制影院</h1>
     <p class="sub">
-      按参考推文 <code>@madmadhere</code> 的「上真人电影 / 下原版动漫」逐帧对照范式制作：将 45s 原版动漫完全转译为 <strong>ARRI Alexa 35mm 实拍电影质感</strong>，
-      同时完整保留全部奇幻/玄幻/科幻实景特效（翠绿等离子斩击、影武者红枫消散、悬浮金饰骨瓷茶杯、液态琥珀流光、哥特黑鸦化钴蓝玻璃雨），并严丝合缝锁定原片 45.04s 音画节奏。
+      严格对标 <code>@madmadhere</code> 真人化标杆范式，全程采用 Google Flow 最高规格 <strong><code>Omni 1.2 Flash · 720p · 16:9</code></strong> 混合原子级 V2V + 纯实拍 I2V 管线，
+      将全部 <strong>8 部 45 秒完整动漫长片（总计 6 分钟 / 8,648 帧）</strong> 100% 转译为 <strong>ARRI Alexa 35mm / IMAX 实拍电影质感</strong>，
+      完整保留所有科幻/玄幻/超自然实景特效（翠绿等离子斩击、液态琥珀法阵、彩虹极光巨像、星尘天鲸、超音速霓虹焰翼、黑烟影怪与金铃冲击波），
+      严丝合缝锁定每部 <strong>1081 / 1081 帧</strong>（45.042s@24fps）与原片母带立体声音轨，经独立对抗审核员 <code>verifier</code> 逐帧验签 <strong>8 / 8 全部 <code>[approved]</code></strong>。
     </p>
 
-    <div class="theater">
+    <div class="stats-row">
+      <div class="stat"><div class="k">V5 终审通过率</div><div class="v ok">8 / 8 (100%)</div></div>
+      <div class="stat"><div class="k">帧级精确对齐</div><div class="v">8,648 / 8,648 帧</div></div>
+      <div class="stat"><div class="k">二维画面透传 / 镜像翻转</div><div class="v ok">0% / 0 处</div></div>
+      <div class="stat"><div class="k">鬼影叠化 / 抽帧卡顿</div><div class="v ok">0 处 / 0 帧</div></div>
+      <div class="stat"><div class="k">核心视频模型</div><div class="v">Omni 1.2 Flash</div></div>
+    </div>
+
+    <div class="theater" id="theater">
       <div class="bar">
         <div class="row">
           <div class="tabs" id="la-film-tabs">
-            <button class="tab-btn active" data-film="film02_crimson_dojo">02 猩红武士 · CRIMSON BLADE（13 镜零缺陷）</button>
-            <button class="tab-btn" data-film="film07_noir_tea">07 暗黑女爵 · VELVET AMBER（12 镜零缺陷）</button>
+            <button class="tab-btn active" data-film="film02_crimson_dojo">02 猩红武士 · CRIMSON BLADE</button>
+            <button class="tab-btn" data-film="film07_noir_tea">07 暗黑女爵 · VELVET AMBER</button>
+            <button class="tab-btn" data-film="film00_daybreak">00 钟楼破晓 · DAYBREAK</button>
+            <button class="tab-btn" data-film="film01_ghibli_ramen">01 雨夜拉面 · LANTERN BROTH</button>
+            <button class="tab-btn" data-film="film03_rainbow_sakuga">03 彩虹巨像 · PRISM TITAN</button>
+            <button class="tab-btn" data-film="film04_shinkai_cosmic">04 星尘天鲸 · STARDRIFT BLOSSOM</button>
+            <button class="tab-btn" data-film="film05_hallway_chase">05 午夜金铃 · MIDNIGHT BELL</button>
+            <button class="tab-btn" data-film="film06_bluesky_parkour">06 蓝天霓虹 · SKYBOUND</button>
           </div>
-          <a class="dl-btn" id="la-dl" href="videos/v4_film02_crimson_dojo_live_stacked.mp4" download>下载当前视频</a>
+          <a class="dl-btn" id="la-dl" href="videos/v5_film02_crimson_dojo_live_stacked.mp4" download>下载当前视频</a>
         </div>
         <div class="row">
           <div class="tabs" id="la-mode-tabs">
@@ -104,71 +164,203 @@
         </div>
       </div>
       <div class="stage">
-        <video id="la-vid" controls playsinline preload="metadata" poster="posters/v4_film02_crimson_dojo_live_stacked.jpg">
-          <source src="videos/v4_film02_crimson_dojo_live_stacked.mp4" type="video/mp4" />
+        <video id="la-vid" controls playsinline preload="metadata" poster="posters/v5_film02_crimson_dojo_live_stacked.jpg">
+          <source src="videos/v5_film02_crimson_dojo_live_stacked.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="foot">
-        <span id="la-desc">《CRIMSON BLADE》真人电影版（13 镜导演级切点锁定 · 90 帧逐帧零缺陷）：日本武士演员与铁面影武者在猩红木造道场与满月神社屋顶实拍决斗，完整保留翠绿等离子刀光与黑影漫天红枫消散。</span>
-        <div class="pills" id="la-pills">
-          <span class="pill">ARRI 35mm 实拍质感</span>
-          <span class="pill">45.04s · 24fps 原声锁帧</span>
-          <span class="pill">90 帧 2fps 审计 10/10</span>
-        </div>
+        <span id="la-desc"></span>
+        <div class="pills" id="la-pills"></div>
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <img src="images/v4_film02_crimson_dojo_cast.jpg" alt="CRIMSON BLADE Cast Bible" />
-        <div class="card-body">
-          <h3 class="card-title">02 《CRIMSON BLADE》真人选角与服化定妆表</h3>
-          <p class="card-desc">2K 棚拍定妆卡：黑衣白袴日本武士演员 + 铁面黑袍影武者，全片 13 镜人脸与服装零漂移。</p>
-        </div>
+    <section id="scorecard">
+      <h2>8 部 45s 写实真人电影独立定量审计总表</h2>
+      <p class="sec-sub">全部 8 部作品均经独立对抗审核员 <code>verifier</code> 独立重跑 <code>ffprobe</code>、<code>ebur128</code>、<code>mpdecimate</code>、跨帧 PSNR 及全分辨率 1080p 视觉核查后签发 <code>[approved]</code>。点击片名即可在上方影院即刻播放。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>编号与片名</th>
+              <th>原子段数</th>
+              <th>精确帧数</th>
+              <th>切点同步 (≤0.25s)</th>
+              <th>布局相关 L_med</th>
+              <th>实检透传 / 镜像 / 叠化 / 卡顿</th>
+              <th>实测响度</th>
+              <th>Web 体积 (纯净 / 对照)</th>
+              <th>独立终审</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><button class="play-link" data-jump="film00_daybreak">00 DAYBREAK（钟楼破晓打斗）</button></td>
+              <td>21 段</td><td>1081 / 1081</td><td>13/18 (72.2%)</td><td>0.230</td><td>0% / 0 / 0 / 0</td><td>-14.6 LUFS</td><td>22.96 / 23.42 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+            <tr>
+              <td><button class="play-link" data-jump="film01_ghibli_ramen">01 LANTERN BROTH（雨夜拉面馆）</button></td>
+              <td>14 段</td><td>1081 / 1081</td><td>9/9 (100.0%)</td><td>0.437</td><td>0% / 0 / 0 / 0</td><td>-13.2 LUFS</td><td>22.78 / 22.13 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+            <tr>
+              <td><button class="play-link" data-jump="film02_crimson_dojo">02 CRIMSON BLADE（猩红武士道场）</button></td>
+              <td>25 段</td><td>1081 / 1081</td><td>27/31 (87.1%)</td><td>0.819</td><td>0% / 0 / 0 / 0</td><td>-16.0 LUFS</td><td>22.23 / 21.46 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+            <tr>
+              <td><button class="play-link" data-jump="film03_rainbow_sakuga">03 PRISM TITAN（彩虹极光巨像）</button></td>
+              <td>14 段</td><td>1081 / 1081</td><td>16/23 (69.6%)</td><td>0.367</td><td>0% / 0 / 0 / 0</td><td>-14.4 LUFS</td><td>21.55 / 20.87 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+            <tr>
+              <td><button class="play-link" data-jump="film04_shinkai_cosmic">04 STARDRIFT BLOSSOM（星尘天鲸梦境）</button></td>
+              <td>9 段</td><td>1081 / 1081</td><td>2/2 结构切点 0.000s</td><td>0.405</td><td>0% / 0 / 0 / 0</td><td>-13.4 LUFS</td><td>22.34 / 21.82 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+            <tr>
+              <td><button class="play-link" data-jump="film05_hallway_chase">05 MIDNIGHT BELL（午夜校廊金铃）</button></td>
+              <td>21 段</td><td>1081 / 1081</td><td>21/26 (80.8%)</td><td>0.222</td><td>0% / 0 / 0 / 0</td><td>-14.9 LUFS</td><td>22.70 / 21.46 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+            <tr>
+              <td><button class="play-link" data-jump="film06_bluesky_parkour">06 SKYBOUND（蓝天跑酷→暗夜霓虹）</button></td>
+              <td>9 段</td><td>1081 / 1081</td><td>2/2 (100.0%)</td><td>0.290</td><td>0% / 0 / 0 / 0</td><td>-13.9 LUFS</td><td>21.13 / 19.92 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+            <tr>
+              <td><button class="play-link" data-jump="film07_noir_tea">07 VELVET AMBER（哥特暗黑女爵）</button></td>
+              <td>18 段</td><td>1081 / 1081</td><td>11/13 (84.6%)</td><td>0.537</td><td>0% / 0 / 0 / 0</td><td>-13.0 LUFS</td><td>21.55 / 21.26 MB</td><td><span class="badge-ok">approved</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="card">
-        <img src="images/v4_film07_noir_tea_cast.jpg" alt="VELVET AMBER Cast Bible" />
-        <div class="card-body">
-          <h3 class="card-title">07 《VELVET AMBER》真人选角与道具特效定妆表</h3>
-          <p class="card-desc">2K 棚拍定妆卡：午夜靛蓝双排扣丝绒西装女爵 + 浮雕金饰骨瓷茶杯与发光液态琥珀流光。</p>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <div class="queue">
-      <strong>其余 6 部 45s 影片真人化进度：</strong>
-      《DAYBREAK》《LANTERN BROTH》《PRISM TITAN》《STARDRIFT BLOSSOM》《MIDNIGHT BELL》《SKYBOUND》的 11–13 镜导演级切点与 1080p 帧包均已备妥（其中《DAYBREAK》已完成 21/22 张 2K 真人关键帧）。因 ROG 端 Google Flow 触发「异常活动/扩展拦截」暂停，待 Flow 会话恢复后即可续跑上架至本目录。
-    </div>
+    <section id="castbibles">
+      <h2>全系 8 套 2K 棚拍真人选角与特效定妆表（Cast Bibles）</h2>
+      <p class="sec-sub">每部影片拍摄前先锁定棚拍真人演员、服装道具与实景 VFX 基准卡，点击任意卡片可全屏放大检视细节。</p>
+      <div class="grid-4" id="cast-grid"></div>
+    </section>
+
+    <footer>
+      <span>Cantus Director · V5 8×45s 写实真人电影全量重制影院（8/8 Verifier Approved）</span>
+      <span>Hosted at liuguangrui.top/cantus-director-liveaction/</span>
+    </footer>
   </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lb-close" aria-label="关闭">&times;</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
 
   <script>
     const LA = {
+      film00_daybreak: {
+        title: "00 DAYBREAK · 钟楼破晓决斗",
+        castDesc: "红发白衣胸标少年 SOLAN + 全黑液态墨影斗士 MURK，青蓝月夜钟楼齿轮战→金色破晓终结。",
+        descStacked: "《DAYBREAK》上真人下动漫逐帧对照（21 段精切 · cut_sync 72.2% · 0 透传）：实拍钟楼月夜偷袭、液态墨影喂入青铜齿轮、巨钟镇压、晨光破晓碎钟、巨型铜针空中对踢与破晓流星拳逐秒同步。",
+        descClean: "《DAYBREAK》真人电影 1080p@24fps 纯净版：IMAX 动作奇幻实拍质感，完整保留双幕冷暖光影反差、体积墨影特效与金色破晓实景冲击，锁定原片 -14.6 LUFS 立体声母带。",
+        pills: ["Verifier [approved]", "21 段原子精切", "1081/1081 精确锁帧", "cut_sync 72.2%", "-14.6 LUFS"]
+      },
+      film01_ghibli_ramen: {
+        title: "01 LANTERN BROTH · 雨夜拉面馆",
+        castDesc: "蓝印花和服拉面店主 HANA + 真实三花小猫 MOMO，雨夜暖木面馆煮面吹凉→月明灯笼小镇夜行。",
+        descStacked: "《LANTERN BROTH》上真人下动漫逐帧对照（14 段精切 · cut_sync 100.0% · 全部切点误差 ≤0.08s）：雨夜起雾木窗三花猫、铜锅拉面热气、毛巾擦猫与月夜提灯抱猫漫步逐帧严丝合缝。",
+        descClean: "《LANTERN BROTH》真人电影 1080p@24fps 纯净版：是枝裕和式 35mm 温暖胶片实拍质感，真实雨夜反光、铜锅蒸汽与三花猫毛发纤毫毕现，锁定原片 -13.2 LUFS 钢琴弦乐母带。",
+        pills: ["Verifier [approved]", "14 段原子精切", "cut_sync 100.0% (≤0.08s)", "L_med 0.437", "-13.2 LUFS"]
+      },
       film02_crimson_dojo: {
-        descStacked: "《CRIMSON BLADE》上真人下动漫逐帧对照（13 镜导演级切点锁定 · 90 帧 2fps 零缺陷）：开场独坐特写、破障子窗拔刀、道场翠绿等离子对斩、满月屋顶对峙、居合闪光、忍者化红枫消散与月夜庙宇拉远逐秒严丝合缝。",
-        descClean: "《CRIMSON BLADE》真人电影 1080p@24fps 纯净版：35mm 变形宽银幕电影实拍质感，完整保留翠绿等离子刀弧与漫天红枫实景特效，锁定原版尺八与刀鸣母带音轨。",
-        pills: ["13 镜导演级锁帧", "ARRI 35mm 实拍质感", "45.04s · -14 LUFS", "90 帧审计 10/10"]
+        title: "02 CRIMSON BLADE · 猩红武士道场",
+        castDesc: "黑衣白袴日本武士 KENJI + 铁面黑袍影武者 KAGE，猩红圆窗道场破窗激战→满月屋顶红枫绝杀。",
+        descStacked: "《CRIMSON BLADE》上真人下动漫逐帧对照（25 段精切 · cut_sync 87.1% · L_med 0.819 标杆最高）：猩红圆窗破纸拔刀、翠绿等离子对斩、满月屋顶居合闪光、影武者化漫天红枫消散与月夜古刹拉远。",
+        descClean: "《CRIMSON BLADE》真人电影 1080p@24fps 纯净版：ARRI 35mm 变形宽银幕武侠实拍质感，实景木构道场结合翠绿等离子刀弧与红枫特效，锁定原片 -16.0 LUFS 尺八与刀鸣母带。",
+        pills: ["Verifier [approved]", "25 段原子精切", "cut_sync 87.1%", "L_med 0.819", "-16.0 LUFS"]
+      },
+      film03_rainbow_sakuga: {
+        title: "03 PRISM TITAN · 彩虹极光巨像",
+        castDesc: "白发长风衣斗士 VEX + 火山岩熔岩巨像 TITAN，灰雾废墟扯断光丝→厚涂彩虹绸缎→∞ 极光花海黎明。",
+        descStacked: "《PRISM TITAN》上真人下动漫逐帧对照（14 段精切 · cut_sync 69.6% · 0 透传）：实拍废墟扯断彩虹光丝、奔跑攀登熔岩巨像巨臂、陨石火雨与 ∞ 彩虹极光核爆唤醒漫山花海瀑布。",
+        descClean: "《PRISM TITAN》真人电影 1080p@24fps 纯净版：好莱坞工业光魔级奇幻动作 VFX 质感，炽烈彩虹等离子丝带与火山岩巨像真实光影互动，锁定原片 -14.4 LUFS 交响摇滚母带。",
+        pills: ["Verifier [approved]", "14 段原子精切", "cut_sync 69.6%", "L_med 0.367", "-14.4 LUFS"]
+      },
+      film04_shinkai_cosmic: {
+        title: "04 STARDRIFT BLOSSOM · 星尘天鲸梦境",
+        castDesc: "银发长裙旅人 LUNA + 鎏金樱花新月舟 + 星尘巨鲸，镜湖星云升空→水晶拱门樱雨→破晓化尘归湖。",
+        descStacked: "《STARDRIFT BLOSSOM》上真人下动漫逐帧对照（9 段精切 · 2/2 结构切点 0.000s 精确对齐 · 一次过审）：星云镜湖新月舟升空、穿行水晶拱门与漫天樱瓣、星尘巨鲸伴飞与破晓化金尘归湖。",
+        descClean: "《STARDRIFT BLOSSOM》真人电影 1080p@24fps 纯净版：IMAX 实景奇幻大片质感，实景水面镜面反射与半透明星尘天鲸极光特效空灵壮丽，锁定原片 -13.4 LUFS 竖琴弦乐母带。",
+        pills: ["Verifier [approved]", "9 段原子精切", "2/2 结构切点 0.000s", "L_med 0.405", "-13.4 LUFS"]
+      },
+      film05_hallway_chase: {
+        title: "05 MIDNIGHT BELL · 午夜校廊金铃",
+        castDesc: "圆框银丝眼镜黑校服少年 REN + 体积黑烟红眼影怪 + 真实小黑猫，校廊追逐→水塔金铃缩猫→月夜河岸归途。",
+        descStacked: "《MIDNIGHT BELL》上真人下动漫逐帧对照（21 段精切 · cut_sync 80.8% · 0 透传 0 闪帧）：午夜校廊追逐、圆眼镜倒映红眼、教室滚轮椅、巨型烟雾爪、冲门登水塔摇金铃缩成真小黑猫、喂饭团跃肩与月夜河岸拉升。",
+        descClean: "《MIDNIGHT BELL》真人电影 1080p@24fps 纯净版：日式恐怖喜剧 35mm 实景夜拍，统一圆框眼镜、立领黑校服、铜铃与真实小黑猫全片连贯零穿帮，锁定原片 -14.9 LUFS 爵士钢琴与金铃母带。",
+        pills: ["Verifier [approved]", "21 段混合 V2V+I2V", "cut_sync 80.8%", "0 闪帧 0 透传", "-14.9 LUFS"]
+      },
+      film06_bluesky_parkour: {
+        title: "06 SKYBOUND · 蓝天跑酷→暗夜霓虹",
+        castDesc: "赤足夏日少年 KAI，五幕严控天光：蔚蓝晴空床单/电车跑酷→夕阳塔吊跃下→暗夜霓虹极光焰翼破音障→银河高塔。",
+        descStacked: "《SKYBOUND》上真人下动漫逐帧对照（9 段逐镜天光隔离 · cut_sync 100.0%）：严格锁定蓝天白床单→铁桥电车顶→夕阳塔吊无翼起跳→暗夜霓虹燃起品红青金极光翼→银河星空登顶五幕光影弧线。",
+        descClean: "《SKYBOUND》真人电影 1080p@24fps 纯净版：35mm 实景动作大片质感，彻底杜绝提前幻觉光翼与昼夜错乱，超音速极光焰翼音爆环与银河星空无缝衔接，锁定原片 -13.9 LUFS 摇滚→星夜吉他母带。",
+        pills: ["Verifier [approved]", "9 段五幕天光锁", "cut_sync 100.0%", "L_med 0.290", "-13.9 LUFS"]
       },
       film07_noir_tea: {
-        descStacked: "《VELVET AMBER》上真人下动漫逐帧对照（12 镜导演级切点锁定 · 90 帧 2fps 零缺陷）：午夜丝绒女爵悬浮骨瓷茶杯、液态琥珀玫瑰阵、打响指震碎黑鸦化钴蓝玻璃雨、月夜阳台绕月回注轻啜与哥特柱廊拉远逐秒对齐。",
-        descClean: "《VELVET AMBER》真人电影 1080p@24fps 纯净版：90 年代哥特新黑色实拍电影质感，天鹅绒服装与实景琥珀液体特效光线真实反射，锁定原版午夜爵士萨克斯音轨。",
-        pills: ["12 镜导演级锁帧", "35mm 哥特新黑色实拍", "45.04s · -14 LUFS", "90 帧审计 10/10"]
+        title: "07 VELVET AMBER · 哥特暗黑女爵",
+        castDesc: "午夜靛蓝双排扣丝绒女爵 + 浮雕金饰骨瓷悬浮茶杯 + 发光液态琥珀，火焰玫瑰法阵→响指碎鸦→绕月回注轻啜。",
+        descStacked: "《VELVET AMBER》上真人下动漫逐帧对照（18 段精切 · cut_sync 84.6% · L_med 0.537）：哥特大厅悬浮茶杯、液态琥珀火焰玫瑰阵、指尖响指震碎黑鸦化钴蓝玻璃雨、月夜阳台绕月回注轻啜与柱廊拉远。",
+        descClean: "《VELVET AMBER》真人电影 1080p@24fps 纯净版：90 年代哥特新黑色 35mm 实拍电影质感，丝绒服化、实景液态琥珀流光与钴蓝碎玻璃折射惊艳，锁定原片 -13.0 LUFS 午夜爵士萨克斯母带。",
+        pills: ["Verifier [approved]", "18 段原子精切", "cut_sync 84.6%", "L_med 0.537", "-13.0 LUFS"]
       }
     };
+
+    const ORDER = [
+      "film02_crimson_dojo", "film07_noir_tea", "film00_daybreak", "film01_ghibli_ramen",
+      "film03_rainbow_sakuga", "film04_shinkai_cosmic", "film05_hallway_chase", "film06_bluesky_parkour"
+    ];
+
+    const grid = document.getElementById("cast-grid");
+    grid.innerHTML = ORDER.map((fid) => `
+      <div class="card">
+        <img src="images/v5_${fid}_cast.jpg" loading="lazy" alt="${LA[fid].title} Cast Bible" data-full="images/v5_${fid}_cast.jpg" data-cap="${LA[fid].title} · 2K 真人选角与服化特效定妆表：${LA[fid].castDesc}" />
+        <div class="card-body">
+          <h3 class="card-title">${LA[fid].title}</h3>
+          <p class="card-desc">${LA[fid].castDesc}</p>
+        </div>
+      </div>
+    `).join("");
+
     let curF = "film02_crimson_dojo", curM = "stacked";
     function update(play = false) {
-      const src = `videos/v4_${curF}_live_${curM}.mp4`;
-      const poster = `posters/v4_${curF}_live_${curM}.jpg`;
+      const src = `videos/v5_${curF}_live_${curM}.mp4`;
+      const poster = `posters/v5_${curF}_live_${curM}.jpg`;
       const v = document.getElementById("la-vid");
       v.pause(); v.poster = poster; v.querySelector("source").src = src; v.load();
       document.getElementById("la-dl").href = src;
       document.getElementById("la-desc").textContent = curM === "stacked" ? LA[curF].descStacked : LA[curF].descClean;
-      document.getElementById("la-pills").innerHTML = LA[curF].pills.map(t => `<span class="pill">${t}</span>`).join("");
+      document.getElementById("la-pills").innerHTML = LA[curF].pills.map((t, i) => `<span class="pill${i === 0 ? " pass" : ""}">${t}</span>`).join("");
       document.querySelectorAll("#la-film-tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.film === curF));
       document.querySelectorAll("#la-mode-tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === curM));
       if (play) v.play().catch(() => {});
     }
-    document.querySelectorAll("#la-film-tabs .tab-btn").forEach(b => b.addEventListener("click", () => { curF = b.dataset.film; update(!document.getElementById("la-vid").paused); }));
-    document.querySelectorAll("#la-mode-tabs .tab-btn").forEach(b => b.addEventListener("click", () => { curM = b.dataset.mode; update(!document.getElementById("la-vid").paused); }));
+
+    document.querySelectorAll("#la-film-tabs .tab-btn").forEach(b => b.addEventListener("click", () => {
+      curF = b.dataset.film; update(!document.getElementById("la-vid").paused);
+    }));
+    document.querySelectorAll("#la-mode-tabs .tab-btn").forEach(b => b.addEventListener("click", () => {
+      curM = b.dataset.mode; update(!document.getElementById("la-vid").paused);
+    }));
+    document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+      curF = b.dataset.jump; update(true);
+      document.getElementById("theater").scrollIntoView({ behavior: "smooth" });
+    }));
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    document.querySelectorAll("#cast-grid img").forEach(img => img.addEventListener("click", () => {
+      lbImg.src = img.dataset.full; lbCap.textContent = img.dataset.cap || ""; lb.classList.add("open");
+    }));
+    const closeLb = () => { lb.classList.remove("open"); lbImg.src = ""; };
+    document.getElementById("lb-close").addEventListener("click", closeLb);
+    lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+
+    update(false);
   </script>
 </body>
 </html>
