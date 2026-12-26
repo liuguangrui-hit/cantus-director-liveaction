@@ -293,11 +293,11 @@
         pills: ["Verifier [approved]", "21 段混合 V2V+I2V", "cut_sync 80.8%", "0 闪帧 0 透传", "-14.9 LUFS"]
       },
       film06_bluesky_parkour: {
-        title: "06 SKYBOUND · 蓝天跑酷→暗夜霓虹",
-        castDesc: "赤足夏日少年 KAI，五幕严控天光：蔚蓝晴空床单/电车跑酷→夕阳塔吊跃下→暗夜霓虹极光焰翼破音障→银河高塔。",
-        descStacked: "《SKYBOUND》上真人下动漫逐帧对照（9 段逐镜天光隔离 · cut_sync 100.0%）：严格锁定蓝天白床单→铁桥电车顶→夕阳塔吊无翼起跳→暗夜霓虹燃起品红青金极光翼→银河星空登顶五幕光影弧线。",
-        descClean: "《SKYBOUND》真人电影 1080p@24fps 纯净版：35mm 实景动作大片质感，彻底杜绝提前幻觉光翼与昼夜错乱，超音速极光焰翼音爆环与银河星空无缝衔接，锁定原片 -13.9 LUFS 摇滚→星夜吉他母带。",
-        pills: ["Verifier [approved]", "9 段五幕天光锁", "cut_sync 100.0%", "L_med 0.290", "-13.9 LUFS"]
+        title: "06 SKYBOUND · V6 一镜到底重构标杆（Google Flow 15s + 延续镜头 + 原生 4K/1080p 重塑）",
+        castDesc: "赤足夏日少年 KAI，V6 Google Flow 全原生能力重构：15s 一镜到底 + 场景编辑器原生延续镜头（10s+6s）+ 原生 4K/1080p 高清重塑，仅耗 189 点。",
+        descStacked: "《SKYBOUND》V6 一镜到底上真人下动漫对照（全片仅 2 个真切点 [30.21s, 30.38s]，彻底清除 V5 的 9 个假切镜与跨城换景）：0–14.5s 同城连跑披风衣上旋梯 → 14.5–30.2s 塔吊跃入霓虹峡谷燃极光焰翼轰音爆环（延续镜头零切痕）→ 30.4–45.0s 观景台火星飘散与银河背后无人机长拉（含原生 4K 3840×2160 重塑 + 延续镜头）。",
+        descClean: "《SKYBOUND》V6 真人电影 1080p@24fps 纯净版：零 Lovart 积分、纯 Google Flow 现成额度（189 点）打造，彻底根治频繁切镜与环境瞬移，1081/1081 帧严丝合缝，锁定原片 -14.0 LUFS 母带。",
+        pills: ["V6 Flow 一镜到底", "全片仅 2 切 (0 假切镜)", "15s + 延续镜头", "原生 1080p/4K 重塑", "仅耗 189 Flow 点"]
       },
       film07_noir_tea: {
         title: "07 VELVET AMBER · 哥特暗黑女爵",
@@ -324,7 +324,7 @@
       </div>
     `).join("");
 
-    let curF = "film02_crimson_dojo", curM = "stacked";
+    let curF = "film06_bluesky_parkour", curM = "stacked";
     function update(play = false) {
       const src = `videos/v5_${curF}_live_${curM}.mp4`;
       const poster = `posters/v5_${curF}_live_${curM}.jpg`;
