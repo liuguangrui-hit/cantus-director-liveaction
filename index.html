@@ -148,7 +148,7 @@
             <button class="tab-btn active" data-film="film02_crimson_dojo">02 猩红武士 · CRIMSON BLADE (V8)</button>
             <button class="tab-btn" data-film="film07_noir_tea">07 暗黑女爵 · VELVET AMBER (V8)</button>
             <button class="tab-btn" data-film="film00_daybreak">00 钟楼破晓 · DAYBREAK</button>
-            <button class="tab-btn" data-film="film01_ghibli_ramen">01 雨夜拉面 · LANTERN BROTH</button>
+            <button class="tab-btn" data-film="film01_ghibli_ramen">01 雨夜拉面 · LANTERN BROTH (V8)</button>
             <button class="tab-btn" data-film="film03_rainbow_sakuga">03 彩虹巨像 · PRISM TITAN</button>
             <button class="tab-btn" data-film="film04_shinkai_cosmic">04 星尘天鲸 · STARDRIFT BLOSSOM</button>
             <button class="tab-btn" data-film="film05_hallway_chase">05 午夜金铃 · MIDNIGHT BELL</button>
@@ -198,8 +198,8 @@
               <td>21 段</td><td>1081 / 1081</td><td>13/18 (72.2%)</td><td>0.230</td><td>0% / 0 / 0 / 0</td><td>-14.6 LUFS</td><td>22.96 / 23.42 MB</td><td><span class="badge-ok">approved</span></td>
             </tr>
             <tr>
-              <td><button class="play-link" data-jump="film01_ghibli_ramen">01 LANTERN BROTH（雨夜拉面馆）</button></td>
-              <td>14 段</td><td>1081 / 1081</td><td>9/9 (100.0%)</td><td>0.437</td><td>0% / 0 / 0 / 0</td><td>-13.2 LUFS</td><td>22.78 / 22.13 MB</td><td><span class="badge-ok">approved</span></td>
+              <td><button class="play-link" data-jump="film01_ghibli_ramen">01 LANTERN BROTH（V8 4 幕原切点暖灯实拍重制）</button></td>
+              <td>4 幕 V8 (0 假切)</td><td>1081 / 1081</td><td>15s/29.7s/40s 严踩原切点</td><td>暖光 35mm 院线实拍</td><td>0% / 0 / 0 / 0</td><td>-14.0 LUFS</td><td>17.94 / 17.60 MB</td><td><span class="badge-ok">V8 实拍</span></td>
             </tr>
             <tr>
               <td><button class="play-link" data-jump="film02_crimson_dojo">02 CRIMSON BLADE（V8 真 1:1 电影 3D VFX 重制）</button></td>
@@ -258,11 +258,11 @@
         pills: ["Verifier [approved]", "21 段原子精切", "1081/1081 精确锁帧", "cut_sync 72.2%", "-14.6 LUFS"]
       },
       film01_ghibli_ramen: {
-        title: "01 LANTERN BROTH · 雨夜拉面馆",
-        castDesc: "蓝印花和服拉面店主 HANA + 真实三花小猫 MOMO，雨夜暖木面馆煮面吹凉→月明灯笼小镇夜行。",
-        descStacked: "《LANTERN BROTH》上真人下动漫逐帧对照（14 段精切 · cut_sync 100.0% · 全部切点误差 ≤0.08s）：雨夜起雾木窗三花猫、铜锅拉面热气、毛巾擦猫与月夜提灯抱猫漫步逐帧严丝合缝。",
-        descClean: "《LANTERN BROTH》真人电影 1080p@24fps 纯净版：是枝裕和式 35mm 温暖胶片实拍质感，真实雨夜反光、铜锅蒸汽与三花猫毛发纤毫毕现，锁定原片 -13.2 LUFS 钢琴弦乐母带。",
-        pills: ["Verifier [approved]", "14 段原子精切", "cut_sync 100.0% (≤0.08s)", "L_med 0.437", "-13.2 LUFS"]
+        title: "01 LANTERN BROTH · V8 雨夜暖灯 35mm 电影重构（4 幕真实切点 + 原生 1080p）",
+        castDesc: "暖灯拉面馆女主 HANA 与真三花猫 MOMO，V8 全原生 Google Flow 4 幕严踩原片真实切点（0 假切镜），真实雨夜石板巷红灯笼、金汤拉面热气与真猫互动一气呵成。",
+        descStacked: "《LANTERN BROTH》V8 上 35mm 实拍电影下原动漫逐帧对照（1081/1081 帧）：雨夜红灯笼暖巷与三花猫、温暖木屋金色高汤浇碗与白雾升腾、雨歇月出携手三花猫漫步灯笼坡道、最终一镜拉升俯瞰月夜灯火古镇。",
+        descClean: "《LANTERN BROTH》V8 暖光 35mm 真人电影 1080p@24fps 纯净版：自然温暖钨丝灯影调、逼真三花猫神态与美食拉面热气微距，1081/1081 帧锁合原片钢琴弦乐雨声母带。",
+        pills: ["V8 暖光 35mm 院线质感", "4 幕严踩原切点 (0 假切)", "真三花猫+金汤微距", "原生 1080p 重塑", "0 Lovart 积分"]
       },
       film02_crimson_dojo: {
         title: "02 CRIMSON BLADE · V8 电影级 3D VFX 重构（4 幕真实切点 + 原生 1080p，0 退回动画）",
@@ -326,7 +326,7 @@
 
     let curF = "film07_noir_tea", curM = "stacked";
     function update(play = false) {
-      const V8_FILMS = new Set(["film02_crimson_dojo", "film06_bluesky_parkour", "film07_noir_tea"]);
+      const V8_FILMS = new Set(["film01_ghibli_ramen", "film02_crimson_dojo", "film06_bluesky_parkour", "film07_noir_tea"]);
       const q = V8_FILMS.has(curF) ? "?v=8" : "";
       const src = `videos/v5_${curF}_live_${curM}.mp4${q}`;
       const poster = `posters/v5_${curF}_live_${curM}.jpg${q}`;
