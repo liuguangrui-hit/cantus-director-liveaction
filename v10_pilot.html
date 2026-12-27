@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cantus Director · V10 上限摸底试片（02 CRIMSON BLADE 0–15s 逐镜 1:1 实拍化）</title>
+  <style>
+    :root { --bg:#07080c; --surface:#11131b; --surface2:#171a26; --border:rgba(255,255,255,0.1); --text:#f3f5fa; --muted:#9aa3b8; --accent:#10b981; --accent2:#f43f5e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Inter",sans-serif; background:radial-gradient(circle at 20% 0%,rgba(16,185,129,0.14),transparent 40%),var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1100px; margin:0 auto; padding:26px 20px 64px; }
+    a { color:#38bdf8; text-decoration:none; }
+    .badge { display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.45); color:#6ee7b7; font-weight:700; margin-right:8px; }
+    h1 { font-size:clamp(22px,3.6vw,34px); margin:10px 0 8px; }
+    .sub { color:var(--muted); font-size:14.5px; margin:0 0 20px; }
+    .box { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+    .bar { padding:12px 16px; background:var(--surface2); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { cursor:pointer; border:1px solid var(--border); background:rgba(255,255,255,0.04); color:var(--muted); padding:8px 14px; border-radius:10px; font-size:13px; font-weight:600; }
+    .btn.active { color:#fff; background:linear-gradient(135deg,var(--accent),#059669); border-color:transparent; }
+    .stage { background:#000; display:flex; justify-content:center; }
+    video { width:100%; max-height:78vh; display:block; background:#000; }
+    .meta { padding:14px 18px; font-size:13.5px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <span class="badge">V10 上限摸底试片</span>
+      <span class="badge" style="background:rgba(244,63,94,0.16);border-color:rgba(244,63,94,0.45);color:#fda4af;">仅 75 Flow 点 · 零动漫 MP4 输入</span>
+      <a href="./?v=9">← 返回 V9 总展厅</a>
+    </div>
+    <h1>02 CRIMSON BLADE（0–15s 高能打斗）· V10 逐镜 1:1 真人重制上限测试</h1>
+    <p class="sub">
+      严格复刻 <code>@madmadhere</code> 方法论在 Google Flow 上的真实上限：先用零点数 <strong>Nano Banana 3 2K</strong> 按角色隔离把原动漫 <strong>8 段真实镜头共 17 张首尾原帧</strong> 逐张做 1:1 同机位/同构图/同光影写实转译（0% 动漫线条），再在纯净 Flow 项目中用 <strong>Omni 1.2 Flash <code>/animate</code> 首尾帧双锁</strong> 逐镜生成（绝不喂原动漫 <code>.mp4</code>），按原片 <code>0.00s</code> 精确切点（含 <code>11.29s</code> 强白对撞冲击帧）与原音轨严丝合缝封装。
+    </p>
+    <div class="box">
+      <div class="bar">
+        <div class="tabs">
+          <button class="btn active" id="m-stacked">上 V10 逐镜 1:1 实拍 / 下原版动漫对照（推荐）</button>
+          <button class="btn" id="m-clean">16:9 V10 纯净实拍 1080p@24fps</button>
+        </div>
+        <a id="dl" class="btn" href="videos/v10_pilot_f02_15s_stacked.mp4?v=10" download>下载当前视频</a>
+      </div>
+      <div class="stage">
+        <video id="vid" controls playsinline preload="metadata" poster="posters/v10_pilot_f02_15s_stacked.jpg?v=10">
+          <source src="videos/v10_pilot_f02_15s_stacked.mp4?v=10" type="video/mp4" />
+        </video>
+      </div>
+      <div class="meta">
+        精确帧数：<strong>360 / 360 帧（15.000s @ 24fps CFR）</strong> · 原片立体声无损同步 · 17/17 首尾关键帧 0 点数 · 8 段动态仅耗 <strong>75 Flow 点</strong>（约合整部 45s 仅 225 点，零新增付费平台）。
+      </div>
+    </div>
+  </div>
+  <script>
+    const vid = document.getElementById("vid"), dl = document.getElementById("dl");
+    const bs = document.getElementById("m-stacked"), bc = document.getElementById("m-clean");
+    function setMode(m) {
+      const playing = !vid.paused;
+      const src = `videos/v10_pilot_f02_15s_${m}.mp4?v=10`;
+      vid.pause(); vid.poster = `posters/v10_pilot_f02_15s_${m}.jpg?v=10`;
+      vid.querySelector("source").src = src; vid.load(); dl.href = src;
+      bs.classList.toggle("active", m === "stacked");
+      bc.classList.toggle("active", m === "clean");
+      if (playing) vid.play().catch(()=>{});
+    }
+    bs.onclick = () => setMode("stacked");
+    bc.onclick = () => setMode("clean");
+  </script>
+</body>
+</html>
